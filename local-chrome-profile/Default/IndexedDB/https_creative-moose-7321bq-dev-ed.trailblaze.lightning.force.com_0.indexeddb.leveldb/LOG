@@ -1,0 +1,11 @@
+2026/08/07-00:35:37.975 4040 Reusing MANIFEST C:\Users\Mohammad Ehtisham\OneDrive\Desktop\browser-agent\local-chrome-profile\Default\IndexedDB\https_creative-moose-7321bq-dev-ed.trailblaze.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/08/07-00:35:37.976 4040 Recovering log #49
+2026/08/07-00:35:37.980 4040 Reusing old log C:\Users\Mohammad Ehtisham\OneDrive\Desktop\browser-agent\local-chrome-profile\Default\IndexedDB\https_creative-moose-7321bq-dev-ed.trailblaze.lightning.force.com_0.indexeddb.leveldb/000049.log 
+2026/08/07-00:35:40.107 4040 Compacting 1@1 + 2@2 files
+2026/08/07-00:35:40.202 4040 Generated table #52@1: 650 keys, 3172541 bytes
+2026/08/07-00:35:40.241 4040 Generated table #53@1: 794 keys, 945518 bytes
+2026/08/07-00:35:40.241 4040 Compacted 1@1 + 2@2 files => 4118059 bytes
+2026/08/07-00:35:40.245 4040 compacted to: files[ 0 0 2 0 0 0 0 ]
+2026/08/07-00:35:40.247 4040 Delete type=2 #46
+2026/08/07-00:35:40.248 4040 Delete type=2 #47
+2026/08/07-00:35:40.248 4040 Delete type=2 #50

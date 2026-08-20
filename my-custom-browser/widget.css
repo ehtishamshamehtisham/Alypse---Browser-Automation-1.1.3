@@ -1,0 +1,32 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: transparent;
+    /* Essential for transparent Electron windows */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+.widget-container {
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    /* Makes it clickable in frameless windows */
+    transition: transform 0.2s ease, filter 0.2s ease;
+    border-radius: 50%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.widget-container:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
+
+.widget-container:active {
+    transform: scale(0.95);
+}

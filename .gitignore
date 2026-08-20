@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+my-custom-browser/node_modules/
+my-custom-browser/dist/
+my-custom-browser/persistent-profile/
+.alypse_browser_profile/
+*.log
+credentials.json
+sitemaps.json
+
+user_data/
+my-custom-browser/out/

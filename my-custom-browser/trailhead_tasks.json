@@ -1,0 +1,4859 @@
+[
+  {
+    "id": "trailhead_login",
+    "title": "Login with Salesforce (Needs 2FA)",
+    "description": "Navigate to Trailhead, login via Salesforce, and handle verification code.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Login'):visible, a:has-text('Login'):visible, button[aria-label*='Login' i]:visible, a[aria-label*='Login' i]:visible, a[href*='/login']:visible, button[title*='Login' i]:visible",
+        "timeout": 30000
+      },
+      {
+        "action": "click",
+        "selector": "button:has-text('Login'):visible, a:has-text('Login'):visible, button[aria-label*='Login' i]:visible, a[aria-label*='Login' i]:visible, a[href*='/login']:visible, button[title*='Login' i]:visible"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Salesforce Login'):visible, a:has-text('Salesforce Login'):visible, button:has-text('Log In with Salesforce'):visible, a:has-text('Log In with Salesforce'):visible, div.tds-menu__item:has-text('Salesforce Login'):visible",
+        "timeout": 30000
+      },
+      {
+        "action": "click",
+        "selector": "button:has-text('Salesforce Login'):visible, a:has-text('Salesforce Login'):visible, button:has-text('Log In with Salesforce'):visible, a:has-text('Log In with Salesforce'):visible, div.tds-menu__item:has-text('Salesforce Login'):visible"
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "button:has-text('Login to Trailhead'):visible, a:has-text('Login to Trailhead'):visible",
+        "timeout": 5000
+      },
+      {
+        "action": "wait_for",
+        "selector": "#username, input[name='username'], input[type='email']",
+        "timeout": 30000
+      },
+      {
+        "action": "type",
+        "selector": "#username, input[name='username'], input[type='email']",
+        "value": "{USER_EMAIL}"
+      },
+      {
+        "action": "type",
+        "selector": "#password, input[name='pw'], input[type='password']",
+        "value": "{USER_PASSWORD}"
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "input[type='checkbox'][name='rememberUn'], label:has-text('Remember me')",
+        "timeout": 2000
+      },
+      {
+        "action": "click",
+        "selector": "input[type='submit'][name='Login']:visible, button:has-text('Log In'):visible"
+      },
+      {
+        "action": "wait_for",
+        "selector": "input[type='text']:visible, input[type='number']:visible, input[inputmode='numeric']:visible, input[name*='code' i]:visible, input[id*='code' i]:visible",
+        "timeout": 30000
+      },
+      {
+        "action": "ask_input",
+        "selector": "input[type='text']:visible, input[type='number']:visible, input[inputmode='numeric']:visible, input[name*='code' i]:visible, input[id*='code' i]:visible",
+        "message": "Enter the Salesforce Verification Code sent to your email"
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "input[type='checkbox'], label:has-text('Don\\'t ask again')",
+        "timeout": 2000
+      },
+      {
+        "action": "click",
+        "selector": "#save, button:has-text('Verify')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Trailhead",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_salesforce_values_quiz",
+    "title": "Learn About Salesforce and Our Values",
+    "description": "Automatically complete the Salesforce Values Quick Look quiz and verify the step.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-quick-look-1/learn-about-salesforce-and-our-values"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=How have customer expectations shifted",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:has-text(\"connect with businesses more than before\"), label:has-text(\"connect with businesses more than before\")",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Trust is our number one value",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:has-text(\"A. True\"), span:has-text(\"True\"), span:text-is(\"True\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified, text=100 Points Earned",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_flow_verify_contact",
+    "title": "Create or Update a Contact",
+    "description": "Automatically click the Verify step button to complete the Create or Update a Contact module.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/projects/create-a-screen-flow-that-checks-for-duplicates/create-or-update-a-contact"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lwc_basics_create",
+    "title": "Create Lightning Web Components",
+    "description": "Automatically complete the Create Lightning Web Components quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-basics/create-lightning-web-components"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which of the following is true of the template tag",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('The template tag contains the HTML for your component'), input[value*='The template tag contains the HTML for your component']",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('An import statement with the LightningElement wrapper'), input[value*='An import statement with the LightningElement wrapper']",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lwc_basics_handle_events",
+    "title": "Handle Events in Lightning Web Components",
+    "description": "Automatically complete the Handle Events in Lightning Web Components quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-basics/handle-events-in-lightning-web-components"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which syntax correctly references a custom component",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('c-detail'), label:has-text('product-id={selectedProductId}')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Events are dispatched up from child to parent, then properties are passed down')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_playground_management_create",
+    "title": "Create a Trailhead Playground",
+    "description": "Automatically complete the Create a Trailhead Playground quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/trailhead_playground_management/create-a-trailhead-playground"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=How do you create your first Trailhead playground",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Click the Create Playground button')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:has-text(\"A. True\"), span:has-text(\"True\"), span:text-is(\"True\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_playground_management_get_username",
+    "title": "Get Your Trailhead Playground Username and Password",
+    "description": "Automatically complete the Get Your Trailhead Playground Username and Password quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/trailhead_playground_management/get-your-trailhead-playground-username-and-password"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=In which of these scenarios do you need to know your Trailhead playground username and password",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('To authorize your org for use with the Salesforce CLI')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Never'), input[value*='Never']",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_salesforce_developer_quick_look",
+    "title": "Get to Know the Salesforce Developer Role",
+    "description": "Automatically complete the Salesforce Developer Quick Look quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-developer-quick-look/get-to-know-the-salesforce-developer-role"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=True or false: Developers don’t need interpersonal communication skills",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=\"False\"",
+        "retries": 3,
+        "index": 0
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=\"False\"",
+        "retries": 3,
+        "index": 1
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=100 Points, text=50 Points, text=25 Points, button:has-text('Tackle the next unit'), text=Challenge Complete",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lex_implementation_basics_welcome",
+    "title": "Get Started with Salesforce CRM",
+    "description": "Automatically complete the Get Started with Salesforce CRM quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_welcome"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Salesforce organizes your data into",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Objects and records, like tabs and rows on a spreadsheet')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Includes standard objects and a platform to deliver a personalized experience')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lex_implementation_basics_setup",
+    "title": "Navigate Around",
+    "description": "Automatically complete the Navigate Around quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_setup"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What does the navigation bar in Salesforce allow users to do",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Access objects and items included in the app')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Access all standard, custom, and connected apps')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_starting_force_com_discovering",
+    "title": "Discover Use Cases for the Platform",
+    "description": "Automatically complete the Discover Use Cases for the Platform quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_discovering"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=When identifying processes to bring into Salesforce, what are some things to look for",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('A, B, and C')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Budget management, Pricing, Contract management')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_starting_force_com_understanding_arch",
+    "title": "Understand the Salesforce Architecture",
+    "description": "Automatically complete the Understand the Salesforce Architecture quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Where can you find information about how we secure your data",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('trust.salesforce.com')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Data about data')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_starting_force_com_tour",
+    "title": "Navigate Setup",
+    "description": "Automatically complete the Navigate Setup quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_tour"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What are the three main categories in the Setup menu",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Administration, Platform Tools, Settings')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Type the first few letters of what you')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_starting_force_com_developer_console",
+    "title": "Power Up with AppExchange",
+    "description": "Automatically complete the Power Up with AppExchange quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_developer_console"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=When you're getting started with AppExchange, what is a best practice",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Develop a plan, including budget, timing, and key department use cases')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Installed Packages')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_platform_development_basics_get_started",
+    "title": "Get Started with the Salesforce Platform",
+    "description": "Automatically complete the Get Started with the Salesforce Platform quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-development-basics/get-started-with-the-salesforce-platform-01"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What can Salesforce Platform solutions help your organization accomplish",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('A, B, and C')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('A and C')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_platform_development_basics_develop_without_code",
+    "title": "Develop Without Code",
+    "description": "Automatically complete the Develop Without Code quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-development-basics/develop-without-code-01"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What does metadata do",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('A, C, and D')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('A, B, and C')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_platform_development_basics_code_with_salesforce_languages",
+    "title": "Code with Salesforce Languages",
+    "description": "Automatically complete the Code with Salesforce Languages quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-development-basics/code-with-salesforce-languages-01"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which is a component-based approach to UI development in Salesforce",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Lightning Web Components')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('A and B')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_platform_development_basics_extend_the_salesforce_platform",
+    "title": "Extend the Agentforce 360 Platform",
+    "description": "Automatically complete the Extend the Agentforce 360 Platform quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-development-basics/extend-the-salesforce-platform-01"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which API is best for asynchronously querying large data sets",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Bulk API 2.0')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Salesforce Developers Documentation')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_platform_events_basics_architecture",
+    "title": "Understand Event-Driven Software Architecture",
+    "description": "Automatically complete the Understand Event-Driven Software Architecture quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform_events_basics/platform_events_architecture"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What are some benefits of an event-driven software architecture",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('It simplifies communication by decoupling event producers from event consumers')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('It is similar to a Salesforce object record, it is not viewable')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_apex_basics_dotnet_async_apex",
+    "title": "Use Asynchronous Apex",
+    "description": "Automatically complete the Use Asynchronous Apex quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/apex_basics_dotnet/async_apex"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=You can choose to use asynchronous processing when",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('All of the above')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Back to the Future Apex')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lex_implementation_data_export",
+    "title": "Export Data",
+    "description": "Complete the 'Export Data' Trailhead module quiz automatically.",
+    "sequence": [
+      {
+        "phase": "Phase 1: Navigate",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_data_management/lex_implementation_data_export"
+      },
+      {
+        "phase": "Phase 2: Answer Quiz",
+        "action": "click",
+        "selector": "label:has-text('Is accessible through the Setup menu.'), span:has-text('Is accessible through the Setup menu.')"
+      },
+      {
+        "phase": "Phase 2: Answer Quiz",
+        "action": "click",
+        "selector": "label:has-text('From Setup, open Data Export and then select Export Now.'), span:has-text('From Setup, open Data Export and then select Export Now.')"
+      },
+      {
+        "phase": "Phase 2: Answer Quiz",
+        "action": "click",
+        "selector": "label:has-text('Monthly'), span:text-is('Monthly'), span:has-text('Monthly')"
+      },
+      {
+        "phase": "Phase 3: Submit",
+        "action": "click",
+        "selector": "th-tds-button:has-text('Check the Quiz'), button:has-text('Check Challenge'), button:has-text('Check Quiz'), button:has-text('Verify step'), button[data-test='assessment-unit-challenge-check']"
+      },
+      {
+        "phase": "Phase 4: Verify",
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_data_quality_getting_started",
+    "title": "Get Started with Data Quality",
+    "description": "Automatically complete the Get Started with Data Quality quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/data_quality/data_quality_getting_started?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=You're creating a presentation for your company's executive team",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Number of duplicate records')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Reputational damage')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_flow_basics_get_started",
+    "title": "Get Started with Business Process Automation",
+    "description": "Automatically complete the Get Started with Business Process Automation quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/flow-basics/get-started-with-flows?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=One benefit of automation is that it can improve data quality",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:has-text(\"A. True\"), span:has-text(\"True\"), span:text-is(\"True\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Schedule-triggered flow')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_flow_basics_go_with_the_flow",
+    "title": "Go with the Flow",
+    "description": "Automatically complete the Go with the Flow quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/flow-basics/go-with-the-flow-th?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=How does Flow Builder relate to Salesforce Flow",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Flow Builder is a part of Salesforce Flow')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('When you want to automate without writing code')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_flow_basics_meet_flow_builder",
+    "title": "Meet Flow Builder",
+    "description": "Automatically complete the Meet Flow Builder quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What does a flow connector do",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('It tells the flow which element to execute next')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Action')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_database_basics_dotnet_sql_to_soql",
+    "title": "Move from SQL to SOQL",
+    "description": "Automatically complete the Move from SQL to SOQL quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/database_basics_dotnet/sql_to_soql"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Important differences between SQL and SOQL include",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"All of the above\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('SOQL does not support the JOIN keyword')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"SELECT FirstName, LastName, Account.Name FROM Contact\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"SELECT Name, (Select FirstName, LastName FROM Contacts) FROM Account\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"An AggregateResult type\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_database_basics_dotnet_writing_efficient_queries",
+    "title": "Write Efficient Queries",
+    "description": "Automatically complete the Write Efficient Queries quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/database_basics_dotnet/writing_efficient_queries"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which of the following fields are automatically indexed for selective queries",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"All of the above\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A and B\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_database_basics_dotnet_manipulating_records",
+    "title": "Modify Records with DML",
+    "description": "Automatically complete the Modify Records with DML quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/database_basics_dotnet/manipulating_records"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which of the following is NOT a valid DML statement",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"unmerge\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('Database methods allow you to specify whether the operation can partially succeed')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_search_solution_basics_choose",
+    "title": "Choose the Right Search Solution",
+    "description": "Automatically complete the Choose the Right Search Solution quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/search_solution_basics/search_solution_basics_choosing?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=When is it a good time to create a customized search solution",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"You're developing an external knowledge base for user support\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"All of the above.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_search_solution_basics_building",
+    "title": "Build Search for Common Use Cases",
+    "description": "Automatically complete the Build Search for Common Use Cases quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/search_solution_basics/search_solution_basics_building?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What does a search for a single object look like in SOSL",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('FIND {cloud} RETURNING Account')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('It includes __c at the end of the object name.')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_search_solution_basics_optimizing",
+    "title": "Optimize Search Results",
+    "description": "Automatically complete the Optimize Search Results quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/search_solution_basics/search_solution_basics_optimizing?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=How do you create efficient text searches",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Limit what you're searching through and limit the number of results.\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Set up synonym groups and promoted search terms.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cli_basics_learn",
+    "title": "Learn About the Command-Line Interface",
+    "description": "Automatically complete the Learn About the Command-Line Interface quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/cli-basics/cli-1?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=True or False: The command-line interface is a text-based user interface",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"True\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Zsh Z shell\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cli_basics_explore",
+    "title": "Explore Command Structure and Navigation",
+    "description": "Automatically complete the Explore Command Structure and Navigation quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/cli-basics/cli-2?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What are the three parts of the command structure",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Command, Flag, Arguments\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"cd ~/path\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cli_basics_setup",
+    "title": "Set Up Command-Line Tools",
+    "description": "Automatically complete the Set Up Command-Line Tools quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/cli-basics/cli-3?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which command-line tool helps install packages using the command-line interface",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"npm\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"VS Code with Salesforce Extensions\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_agentforce_vibes_get_to_know",
+    "title": "Get to Know Agentforce Vibes",
+    "description": "Automatically complete the Get to Know Agentforce Vibes quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/einstein-for-developers/get-to-know-einstein-for-developers"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=How can you get the Agentforce Vibes extension",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('part of the Salesforce Extension Pack')",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"It takes action and executes workflows automatically.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_agentforce_vibes_seamlessly_interact",
+    "title": "Seamlessly Interact with Agentforce as You Code",
+    "description": "Automatically complete the Seamlessly Interact with Agentforce as You Code quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/einstein-for-developers/seamlessly-interact-with-dev-assistant-as-you-code"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What are Agentforce Rules",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Persistent instructions that provide ongoing guidance\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "label:has-text('PascalCase')",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_agentforce_vibes_supercharge_mcp",
+    "title": "Supercharge Your Development with MCP Integration",
+    "description": "Automatically complete the Supercharge Your Development with MCP Integration quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/einstein-for-developers/supercharge-your-development-with-mcp-integration"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=How does MCP enhance AI-assisted development",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"It enables AI assistants to use external tools and data.\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"The agent gains environmental awareness, reducing the time developers spend copy-pasting logs and metadata.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_org_development_model_plan",
+    "title": "Plan for Changes to Your Org",
+    "description": "Automatically complete the Plan for Changes to Your Org quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/org-development-model/plan-for-changes-to-your-org2"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=The org development model:",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Externalizes changes in a source control repository to keep environments in sync.\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"It allows developers to work on the same set of files at the same time.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_org_development_model_develop",
+    "title": "Develop and Test Changes Locally",
+    "description": "Automatically complete the Develop and Test Changes Locally quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/org-development-model/develop-and-test-changes-locally2"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Once a project is underway, what important step must a developer do before making changes",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Deploy any changes from the repository into their Developer sandbox.\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Retrieve the changes from their sandbox to the project in the source repository.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_org_development_model_test_and_deploy",
+    "title": "Test and Deploy Changes",
+    "description": "Automatically complete the Test and Deploy Changes quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/org-development-model/test-and-deploy-changes"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What is a manifest file",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"An XML file that lists the metadata components to deploy to (or retrieve from) an org.\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A and B.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_apex_database_sobjects",
+    "title": "Use sObjects",
+    "description": "Automatically complete the Use sObjects quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_sobjects?trailmix_creator_id=akaname&trailmix_slug=certified-salesforce-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Describe the relationship between sObjects and Salesforce records",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Every record in Salesforce is natively represented as an sObject in Apex.\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Declare a variable and assign a new sObject instance to it.\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A generic sObject variable can be assigned to any specific standard or custom sObject, such as Account or Book__c, using casting.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_async_apex_introduction",
+    "title": "Asynchronous Processing Basics",
+    "description": "Automatically complete the Asynchronous Processing Basics quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/asynchronous_apex/async_apex_introduction?trail_id=force_com_dev_advanced"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What is a key benefit of asynchronous processing?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Higher governor and execution limits\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Update all records in your org.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_async_apex_monitoring",
+    "title": "Monitor Asynchronous Apex",
+    "description": "Automatically complete the Monitor Asynchronous Apex quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/asynchronous_apex/async_apex_monitoring?trail_id=force_com_dev_advanced"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What type of jobs do not show up in the Apex Flex Queue.",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Future Method Jobs\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Jobs are processed first-in first-out.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_visualforce_fundamentals_intro",
+    "title": "Get Started with Visualforce",
+    "description": "Automatically complete the Get Started with Visualforce quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/visualforce_fundamentals/visualforce_intro?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Visualforce is:",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A web development framework that lets you build custom user interfaces for apps that can be hosted on the Lightning Platform.\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Within any Setup page\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_best_practices_lwc_work_with_data",
+    "title": "Work with Data",
+    "description": "Automatically complete the Work with Data quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/best-practices-in-lightning-web-components/work-with-data-lwc?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=How do you limit the fields and rows when making a call to the server for data",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A and C\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"True\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_best_practices_lwc_progressive_disclosure",
+    "title": "Use Progressive Disclosure and Conditional Rendering",
+    "description": "Automatically complete the Use Progressive Disclosure and Conditional Rendering quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/best-practices-in-lightning-web-components/use-progressive-disclosure-and-conditional-rendering?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which Lightning components support lazy instantiation by default",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A and B\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"if:true|false\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_best_practices_lwc_explore_additional_rendering",
+    "title": "Explore Additional Rendering Options",
+    "description": "Automatically complete the Explore Additional Rendering Options quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/best-practices-in-lightning-web-components/explore-additional-rendering-options?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which properties for list iterator apply special behaviors to the first and last items in an array",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"first and last\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"B and C\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lwc_for_aura_developers_understand",
+    "title": "Understand How Lightning Web Components Work with Aura Components",
+    "description": "Automatically complete the Understand How Lightning Web Components Work with Aura Components quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-for-aura-developers/understand-how-lightning-web-components-work-with-aura-components?trail_id=build-lightning-web-components&trailmix_creator_id=gaurav&trailmix_slug=lightning-web-components"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=True or false: An Aura component can contain a Lightning web component.",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"True\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"The Aura component's UI renders slowly.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lwc_for_aura_developers_migrate_markup",
+    "title": "Migrate Markup and CSS",
+    "description": "Automatically complete the Migrate Markup and CSS quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-for-aura-developers/migrate-markup-and-css?trail_id=build-lightning-web-components&trailmix_creator_id=gaurav&trailmix_slug=lightning-web-components"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What does an Aura attribute migrate to in a Lightning web component?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A JavaScript property\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"The Lightning web component only\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lwc_for_aura_developers_migrate_javascript",
+    "title": "Migrate JavaScript",
+    "description": "Automatically complete the Migrate JavaScript quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-for-aura-developers/migrate-javascript?trail_id=build-lightning-web-components&trailmix_creator_id=gaurav&trailmix_slug=lightning-web-components"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What format is a JavaScript file in a Lightning web component?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"An ES6 module\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Add an aura:id attribute to the module reference in markup\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lwc_for_aura_developers_compose",
+    "title": "Compose Components",
+    "description": "Automatically complete the Compose Components quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-for-aura-developers/compose-components?trail_id=build-lightning-web-components&trailmix_creator_id=gaurav&trailmix_slug=lightning-web-components"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which character separates the namespace from the component name in Lightning web components?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A dash\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"One way\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lwc_for_aura_developers_communicate_with_events",
+    "title": "Communicate with Events",
+    "description": "Automatically complete the Communicate with Events quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-for-aura-developers/communicate-with-events?trail_id=build-lightning-web-components&trailmix_creator_id=gaurav&trailmix_slug=lightning-web-components"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What does a component event in Aura map to in a Lightning web component?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A DOM event\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"on\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_secure_server_side_development_apex_controllers",
+    "title": "Write Secure Apex Controllers",
+    "description": "Automatically complete the Write Secure Apex Controllers quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/secure-serverside-development/write-secure-apex-controllers"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What does the “without sharing” keyword do in the context of Apex classes?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Bypasses sharing rules for the current user\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"When they want have sharing rules enforced on DML functions\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_secure_server_side_development_mitigate_soql",
+    "title": "Mitigate SOQL Injection",
+    "description": "Automatically complete the Mitigate SOQL Injection quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/secure-serverside-development/mitigate-soql-injection"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=How can SOQL injection occur in a Salesforce application?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"By trusting user input and incorrectly handling it in the SOQL query\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Escaping single quotes using string.escapeSingleQuotes()\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_secure_server_side_development_mitigate_ssrf",
+    "title": "Mitigate Server Side Request Forgery",
+    "description": "Automatically complete the Mitigate Server Side Request Forgery quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/secure-serverside-development/mitigate-server-side-request-forgery"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What is server-side request forgery (SSRF)?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"A vulnerability in web applications where an attacker can make unauthorized requests\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Allowlisting permitted URLs for outgoing requests\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cert_prep_platform_developer_get_started",
+    "title": "Get Started with Platform Developer I Study Guide",
+    "description": "Automatically complete the Get Started with Platform Developer I Study Guide quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-developer-i-certification-prep-fundamentals-and-database-modeling/pd1-1-get-started?trail_id=platform-developer-i-certification-study-guide"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Where can you collaborate with other developers and ask questions as you prepare for your certification exam?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Trailblazer Community\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Preparing for a certification exam with a study partner.\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cert_prep_platform_developer_review_fundamentals",
+    "title": "Review Developer Fundamentals",
+    "description": "Automatically complete the Review Developer Fundamentals quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-developer-i-certification-prep-fundamentals-and-database-modeling/pd1-1-review-fundamentals?trail_id=platform-developer-i-certification-study-guide"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=The Developer Fundamentals section makes up what percentage of the Platform Developer Certification exam?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"27%\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Multitenant environments and best practices for declarative versus programmatic customizations\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cert_prep_automation_logic_declarative_features",
+    "title": "Review Declarative Features and Basic Constructs in Apex",
+    "description": "Automatically complete the Review Declarative Features and Basic Constructs in Apex quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-developer-i-certification-prep-logic-and-process-automation/pd1-2-apex-formulas-rollupsummary"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=The Process Automation and Logic section of the exam covers which key topic?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Apex variables and constants\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Identifying when to use process automation\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cert_prep_automation_logic_classes_triggers",
+    "title": "Study Up on Apex Classes and Triggers",
+    "description": "Automatically complete the Study Up on Apex Classes and Triggers quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-developer-i-certification-prep-logic-and-process-automation/pd1-2-classes-triggers"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which Trailhead module can help you learn more about writing Apex triggers?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Apex Triggers\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Order of execution\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cert_prep_user_interface_lcf",
+    "title": "Review the Lightning Component Framework",
+    "description": "Automatically complete the Review the Lightning Component Framework quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-developer-i-certification-prep-user-interfaces/pd1-3-ui-lcf?trail_id=platform-developer-i-certification-study-guide"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What is the name of a Trailhead module that helps prepare you for the User Interface section of the Platform Developer exam?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Best Practices in Lightning Web Components\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Describe the use cases and best practices for Lightning Web Components\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cert_prep_testing_debugging_deployment",
+    "title": "Get a Refresh on Testing",
+    "description": "Automatically complete the Get a Refresh on Testing quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-developer-i-certification-prep-testing-debugging-and-deployment/pd1-4-testing"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which Trailhead module can help you learn Apex testing concepts?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Apex Testing\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Test data\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_cert_prep_testing_debugging_deployment_review",
+    "title": "Review Debugging and Deployment",
+    "description": "Automatically complete the Review Debugging and Deployment quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform-developer-i-certification-prep-testing-debugging-and-deployment/pd1-4-debug-deploy-tools"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which Salesforce Developer tool(s) should you be familiar with when preparing for the debugging and deployment topics of the Platform Developer exam?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"B and C\")",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "span:text-is(\"Developer Console Basics\")",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_visualforce_lightning_experience_develop_visualforce_pages",
+    "title": "Develop Visualforce Pages for Agentforce 360 Platform",
+    "description": "Automatically complete the Develop Visualforce Pages for Agentforce 360 Platform quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_dev_visualforce/lex_dev_visualforce_process?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which of the following is NOT a recommended editing environment for Visualforce development in Lightning Experience?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=The Development Mode footer >> nth=0",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=using just one desktop browser >> nth=0",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_visualforce_lightning_experience_explore_app_container",
+    "title": "Explore the Visualforce App Container",
+    "description": "Automatically complete the Explore the Visualforce App Container quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_dev_visualforce/lex_dev_visualforce_container?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which of the following statements is true:",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=Setting window.location directly is fine to do in Salesforce Classic. >> nth=0",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=The JavaScript code added to the Visualforce page. >> nth=0",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_visualforce_lightning_experience_share_pages",
+    "title": "Share Visualforce Pages Between Classic and Lightning Experience",
+    "description": "Automatically complete the Share Visualforce Pages Between Classic and Lightning Experience quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_dev_visualforce/lex_dev_visualforce_multipurpose_pages?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=What is a good reason to write Visualforce pages that work in both Salesforce Classic and Lightning Experience?",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=All of the above >> nth=-2",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=$User.UIThemeDisplayed >> nth=-3",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=UITheme.getUITheme() >> nth=-1",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=UserInfo.getUiThemeDisplayed() >> nth=-1",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=The return value may not always match what the user is seeing on their browser. >> nth=-1",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_visualforce_lightning_experience_manage_navigation",
+    "title": "Manage Navigation",
+    "description": "Automatically complete the Manage Navigation quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_dev_visualforce/lex_dev_visualforce_navigation?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=In Salesforce Classic, which of the following is NOT a supported way to navigate from the current page to another page:",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=sforce.one.navigateToSObject(recordId). >> nth=0",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=Set window.location.href to the URL of the page. >> nth=1",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_visualforce_lightning_experience_understand_design",
+    "title": "Understand Important Visual Design Considerations",
+    "description": "Automatically complete the Understand Important Visual Design Considerations quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_dev_visualforce/lex_dev_visualforce_design?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Select the true statement:",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=All of the above. >> nth=-2",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=All of the above. >> nth=-1",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_visualforce_lightning_experience_known_issues",
+    "title": "Know Which Features to Avoid in Lightning Experience",
+    "description": "Automatically complete the Know Which Features to Avoid in Lightning Experience quiz.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_dev_visualforce/lex_dev_visualforce_known_issues?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Which attributes of",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=A and C >> nth=0",
+        "retries": 3
+      },
+      {
+        "action": "retry_click",
+        "selector": "text=You can't customize the Lightning Experience Home page >> nth=0",
+        "retries": 3
+      },
+      {
+        "action": "click",
+        "selector": "th-tds-button.footer-button, .footer-button, button:has-text('Check the Quiz'), button:has-text('Check Answers'), button:has-text('Check Quiz to Earn 100 Points'), button:has-text('Check Quiz to Earn 50 Points'), button:has-text('Submit')"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_install_dashboard_pal",
+    "title": "Install Apps and Packages (Hands-on)",
+    "description": "Automates clicking through the UI to install a package. Prompts for Package ID.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/trailhead_playground_management/install-apps-and-packages-in-your-trailhead-playground"
+      },
+      {
+        "action": "wait_for",
+        "selector": "th-tds-button-link:has-text(\"Launch\"), button:has-text(\"Launch\")",
+        "timeout": 300000
+      },
+      {
+        "action": "retry_click",
+        "selector": "th-tds-button-link:has-text(\"Launch\"), button:has-text(\"Launch\")",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": ".appLauncher button, button[aria-label=\"App Launcher\"], .slds-icon-waffle",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": ".appLauncher button, button[aria-label=\"App Launcher\"], .slds-icon-waffle",
+        "retries": 3
+      },
+      {
+        "action": "type",
+        "selector": "input[placeholder*=\"Search apps\"], input.slds-input",
+        "value": "Playground Starter"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a[data-label=\"Playground Starter\"], p:has-text(\"Playground Starter\")",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "a:has-text(\"Install a Package\"), span:has-text(\"Install a Package\")",
+        "timeout": 30000
+      },
+      {
+        "action": "retry_click",
+        "selector": "a:has-text(\"Install a Package\"), span:has-text(\"Install a Package\")",
+        "retries": 3
+      },
+      {
+        "action": "ask_input",
+        "message": "Please enter the Package ID (e.g., 04t...):",
+        "selector": "input[type=\"text\"]",
+        "submit_selector": "button:has-text(\"Install\")"
+      },
+      {
+        "action": "sleep",
+        "timeout": 4000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text(\"Install\")",
+        "retries": 3
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "span:has-text(\"Yes, grant access to these third-party websites\"), input[type=\"checkbox\"]",
+        "timeout": 5000
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "button:has-text(\"Continue\")",
+        "timeout": 5000
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Installation Complete, text=Install Complete, button:has-text(\"Done\")",
+        "timeout": 90000
+      },
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/trailhead_playground_management/install-apps-and-packages-in-your-trailhead-playground?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify Step'), button:has-text('Verify step to earn 100 points'), button:has-text('Verify'), button:has-text('Complete')",
+        "retries": 3
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=500 Points, text=Verified",
+        "timeout": 60000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_daily_dose_of_crm",
+    "title": "Daily Dose of Salesforce CRM",
+    "description": "Automatically complete the Hands-on Challenge for Daily Dose of Salesforce CRM.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_explore?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "wait_for",
+        "selector": "th-tds-button-link:has-text(\"Launch\"), button:has-text(\"Launch\")",
+        "timeout": 60000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "th-tds-button-link:has-text(\"Launch\"), button:has-text(\"Launch\")",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 10000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "button:has-text('Dismiss')",
+        "timeout": 3000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": ".slds-icon-waffle",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "type",
+        "selector": "input[placeholder*='Search apps']",
+        "value": "Sales",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 5000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a.al-menu-item:text-is('Sales'), a[data-label='Sales'], a:text-is('Sales'), p.slds-truncate:text-is('Sales')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 10000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a[title='Accounts'], a[href*='Account/Home']",
+        "retries": 3,
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "div[title='New'], a[title='New'], button[name='New'], a[role='button']:has-text('New'), button:text-is('New'), a:text-is('New')",
+        "retries": 3,
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input[name='Name'], input[placeholder*='Account Name']",
+        "value": "Mondocorp",
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button[aria-label='Industry']",
+        "retries": 3,
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "lightning-base-combobox-item[data-value='Energy']",
+        "retries": 3,
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input[name='NumberOfEmployees']",
+        "value": "10000",
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button[name='SaveEdit']",
+        "retries": 3,
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 2: Account Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a[title='Contacts'], a[href*='Contact/Home']",
+        "retries": 3,
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "div[title='New'], a[title='New'], button[name='New'], a[role='button']:has-text('New'), button:text-is('New'), a:text-is('New')",
+        "retries": 3,
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input[name='firstName'], input[placeholder='First Name']",
+        "value": "Shawn",
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input[name='lastName'], input[placeholder='Last Name']",
+        "value": "Corbin",
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input[name='Email'], input[type='email']",
+        "value": "scorbin@example.com",
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[placeholder='Search Accounts...']",
+        "retries": 3,
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input[placeholder='Search Accounts...']",
+        "value": "Mondocorp",
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "lightning-base-combobox-item[data-value]:not([data-value='actionSearch']) :text-is('Mondocorp'), lightning-base-combobox-formatted-text[title='Mondocorp']",
+        "retries": 3,
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button[name='SaveEdit']",
+        "retries": 3,
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 3: Contact Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a[title='Opportunities'], a[href*='Opportunity/Home']",
+        "retries": 3,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "div[title='New'], a[title='New'], button[name='New'], a[role='button']:has-text('New'), button:text-is('New'), a:text-is('New')",
+        "retries": 3,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input[name='Name'], input[placeholder*='Opportunity Name']",
+        "value": "Replacement gas generator",
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button[aria-label='Type']",
+        "retries": 3,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "lightning-base-combobox-item[data-value='New Customer']",
+        "retries": 3,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input[name='CloseDate']",
+        "value": "31/12/2026",
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button[aria-label='Stage']",
+        "retries": 3,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "lightning-base-combobox-item[data-value='Value Proposition']",
+        "retries": 3,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button[name='SaveEdit']",
+        "retries": 3,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_explore?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button:has-text('Check Challenge to Earn 500 Points')",
+        "retries": 3,
+        "phase": "Phase 4: Opportunity Creation"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=500 Points",
+        "timeout": 30000,
+        "phase": "Phase 4: Opportunity Creation"
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lex_implementation_basics_explore",
+    "title": "Unlock Business Success with Salesforce Data Platform",
+    "icon": "https://img.icons8.com/color/48/000000/salesforce.png",
+    "description": "Automatically creates a 'Loan Amount' Currency field on the Contact object.",
+    "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "wait_for",
+        "selector": "th-tds-button-link:has-text('Launch') a, a[href*='/launch_org/'], button:has-text('Launch')",
+        "timeout": 60000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "th-tds-button-link:has-text('Launch') a, a[href*='/launch_org/'], button:has-text('Launch')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 8000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "button[title='Close']",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "ul.slds-global-actions button[title='Setup'], button.setup-button, div.setupGear a, ul li div[data-aura-class='uiTooltip'] button",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a#related_setup_app_home, li#related_setup_app_home a, a[role='menuitem']:has-text('Setup')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 8000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a[title='Object Manager'], a.navItem[href*='ObjectManager']",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "type",
+        "selector": "input#globalQuickfind, input.filter-box, input[placeholder*='Quick Find']",
+        "value": "Contact",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a[title='Contact'], a:text-is('Contact')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 10000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a[title='Fields & Relationships'], a.navItem:has-text('Fields & Relationships'), a:has-text('Fields & Relationships')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 10000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button[title='New'], input[value='New'], button:has-text('New'), a[title='New'], a[role='button']:has-text('New')",
+        "retries": 3,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 5000,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input#dtypeC, input[value='Currency'], label:text-is('Currency')",
+        "retries": 3,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value*='Next'], input[title='Next'], button:has-text('Next')",
+        "retries": 3,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input#MasterLabel, input[name='MasterLabel']",
+        "value": "Loan Amount",
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input#DeveloperName, input[name='DeveloperName']",
+        "value": "Loan_Amount",
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value*='Next'], input[title='Next'], button:has-text('Next')",
+        "retries": 3,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value*='Next'], input[title='Next'], button:has-text('Next')",
+        "retries": 3,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value*='Save'], input[title='Save'], button:has-text('Save')",
+        "retries": 3,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 5000,
+        "phase": "Phase 2: Field Creation"
+      },
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+        "phase": "Phase 3: Verify Challenge"
+      },
+      {
+        "action": "sleep",
+        "timeout": 2000,
+        "phase": "Phase 3: Verify Challenge"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button.step-button, button:has-text('Verify'), button:has-text('Check Challenge')",
+        "retries": 3,
+        "phase": "Phase 3: Verify Challenge"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=500 Points, text=Verified",
+        "timeout": 60000,
+        "phase": "Phase 3: Verify Challenge"
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_platform_events_define_publish",
+    "title": "Define and Publish Platform Events",
+    "description": "Creates a Platform Event 'Order Event' with text and checkbox fields.",
+    "url": "https://trailhead.salesforce.com/content/learn/modules/platform_events_basics/platform_events_define_publish?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform_events_basics/platform_events_define_publish?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "wait_for",
+        "selector": "th-tds-button-link:has-text('Launch'), button:has-text('Launch')",
+        "timeout": 60000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "th-tds-button-link:has-text('Launch') a, a[href*='/launch_org/'], button:has-text('Launch')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 15000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "button[title='Close']",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "ul.slds-global-actions button[title='Setup'], button.setup-button, div.setupGear a, ul li div[data-aura-class='uiTooltip'] button",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a#related_setup_app_home, li#related_setup_app_home a, a[role='menuitem']:has-text('Setup')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 12000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "type",
+        "selector": "input#globalQuickfind, input.filter-box, input[placeholder*='Quick Find']",
+        "value": "Platform Events",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "press",
+        "selector": "input#globalQuickfind, input.filter-box, input[placeholder*='Quick Find']",
+        "key": "Enter",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a:text-is('Platform Events'), a[title='Platform Events'], a mark:has-text('Platform Events')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 8000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value='New Platform Event'], input[name='new'], button:has-text('New Platform Event')",
+        "retries": 3,
+        "phase": "Phase 2: Event Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 5000,
+        "phase": "Phase 2: Event Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input#MasterLabel, input[name='MasterLabel']",
+        "value": "Order Event",
+        "phase": "Phase 2: Event Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input#PluralLabel, input[name='PluralLabel']",
+        "value": "Order Events",
+        "phase": "Phase 2: Event Creation"
+      },
+      {
+        "action": "type",
+        "selector": "textarea#Description, textarea[name='Description']",
+        "value": "Information about a customer order",
+        "phase": "Phase 2: Event Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value*='Save'], input[title='Save'], button:has-text('Save')",
+        "retries": 3,
+        "phase": "Phase 2: Event Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 10000,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "a:text-is('Order Event'), a:has-text('Order Event')",
+        "timeout": 5000,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[name='new_field'], input[title='New Custom Fields & Relationships']",
+        "retries": 3,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 5000,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input#dtypeS, input[value='Text'], label:text-is('Text')",
+        "retries": 3,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value*='Next'], input[title='Next'], button:has-text('Next')",
+        "retries": 3,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input#MasterLabel, input[name='MasterLabel']",
+        "value": "Order Number",
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input#Length, input[name='Length']",
+        "value": "10",
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[title='Save'], input[value*='Save'], button:has-text('Save')",
+        "retries": 3,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 10000,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[name='new_field'], input[title='New Custom Fields & Relationships']",
+        "retries": 3,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 5000,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input#dtypeC, input[value='Checkbox'], label:text-is('Checkbox')",
+        "retries": 3,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value*='Next'], input[title='Next'], button:has-text('Next')",
+        "retries": 3,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "type",
+        "selector": "input#MasterLabel, input[name='MasterLabel']",
+        "value": "Has Shipped",
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[title='Save'], input[value*='Save'], button:has-text('Save')",
+        "retries": 3,
+        "phase": "Phase 3: Field Creation"
+      },
+      {
+        "action": "sleep",
+        "timeout": 8000,
+        "phase": "Phase 4: Verify Challenge"
+      },
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform_events_basics/platform_events_define_publish?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+        "phase": "Phase 4: Verify Challenge"
+      },
+      {
+        "action": "sleep",
+        "timeout": 8000,
+        "phase": "Phase 4: Verify Challenge"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button.step-button, button:has-text('Verify'), button:has-text('Check Challenge')",
+        "retries": 3,
+        "phase": "Phase 4: Verify Challenge"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=500 Points, text=Verified",
+        "timeout": 60000,
+        "phase": "Phase 4: Verify Challenge"
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_platform_events_subscribe",
+    "title": "Subscribe to Platform Events",
+    "description": "Automate the Subscribe to Platform Events challenge by creating an Apex Trigger.",
+    "sequence": [
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform_events_basics/platform_events_subscribe",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "th-tds-button-link:has-text('Launch') a, a[href*='/launch_org/'], button:has-text('Launch')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 15000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "click_if_exists",
+        "selector": "button[title='Close']",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "ul.slds-global-actions button[title='Setup'], button.setup-button, div.setupGear a, ul li div[data-aura-class='uiTooltip'] button",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a#related_setup_app_home, li#related_setup_app_home a, a[role='menuitem']:has-text('Setup')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 12000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "type",
+        "selector": "input#globalQuickfind, input.filter-box, input[placeholder*='Quick Find']",
+        "value": "Platform Events",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "press",
+        "selector": "input#globalQuickfind, input.filter-box, input[placeholder*='Quick Find']",
+        "key": "Enter",
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 3000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a:text-is('Platform Events'), a[title='Platform Events'], a mark:has-text('Platform Events')",
+        "retries": 3,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "sleep",
+        "timeout": 8000,
+        "phase": "Phase 1: Setup"
+      },
+      {
+        "action": "retry_click",
+        "selector": "a:text-is('Order Event'), a:has-text('Order Event')",
+        "retries": 3,
+        "phase": "Phase 2: Create Trigger"
+      },
+      {
+        "action": "sleep",
+        "timeout": 8000,
+        "phase": "Phase 2: Create Trigger"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[name='new'][title='New'], input[name='new'][value*='New']",
+        "retries": 3,
+        "phase": "Phase 2: Create Trigger"
+      },
+      {
+        "action": "sleep",
+        "timeout": 5000,
+        "phase": "Phase 2: Create Trigger"
+      },
+      {
+        "action": "advanced_type",
+        "selector": "div#content_highlight",
+        "value": "trigger OrderEventTrigger on Order_Event__e (after insert) {\n    List<Task> tasksToCreate = new List<Task>();\n    for (Order_Event__e event : Trigger.New) {\n        if (event.Has_Shipped__c == true) {\n            Task t = new Task();\n            t.Priority = 'Medium';\n            t.Subject = 'Follow up on shipped order 105';\n            t.OwnerId = event.CreatedById;\n            tasksToCreate.add(t);\n        }\n    }\n    insert tasksToCreate;\n}",
+        "phase": "Phase 2: Create Trigger"
+      },
+      {
+        "action": "retry_click",
+        "selector": "input[value*='Save'], input[title='Save']",
+        "retries": 3,
+        "phase": "Phase 2: Create Trigger"
+      },
+      {
+        "action": "sleep",
+        "timeout": 8000,
+        "phase": "Phase 3: Verify Challenge"
+      },
+      {
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/platform_events_basics/platform_events_subscribe?trailmix_creator_id=srebello7&trailmix_slug=salesforce-platform-developer",
+        "phase": "Phase 3: Verify Challenge"
+      },
+      {
+        "action": "wait_for",
+        "selector": "button.step-button, button:has-text('Check Challenge'), button:has-text('Verify')",
+        "timeout": 30000,
+        "phase": "Phase 3: Verify Challenge"
+      },
+      {
+        "action": "retry_click",
+        "selector": "button.step-button, button:has-text('Check Challenge'), button:has-text('Verify')",
+        "retries": 3,
+        "phase": "Phase 3: Verify Challenge"
+      },
+      {
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=500 Points, text=Verified",
+        "timeout": 30000,
+        "phase": "Phase 3: Verify Challenge"
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_get_ready_to_develop",
+    "title": "Get Ready to Develop",
+    "description": "Setup local development environment and verify.",
+    "sequence": [
+      {
+        "phase": "Phase 1: Local Environment",
+        "action": "execute_terminal",
+        "command": "sf project generate -n Dreamhouse",
+        "cwd": "."
+      },
+      {
+        "phase": "Phase 1: Local Environment",
+        "action": "execute_terminal",
+        "command": "npm install",
+        "cwd": "./Dreamhouse"
+      },
+      {
+        "phase": "Phase 1: Local Environment",
+        "action": "execute_terminal",
+        "command": "sf org login web -a myDevOrg",
+        "cwd": "./Dreamhouse"
+      },
+      {
+        "phase": "Phase 1: Local Environment",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/projects/get-started-with-salesforce-development/get-ready-to-develop"
+      },
+      {
+        "phase": "Phase 1: Local Environment",
+        "action": "instruction_modal",
+        "title": "Salesforce Login Required",
+        "message": "I have just created the Dreamhouse project and installed the necessary packages locally on your machine!\n\nAdditionally, a Salesforce login window should have popped up in your main web browser. Please log into that window using your Playground Username and Password to authorize your CLI.\n\n*** DON'T KNOW YOUR PASSWORD? ***\n1. Go to your Trailhead Playground (click Launch from the module).\n2. Click the App Launcher (9 dots in the top left) and select 'Playground Starter'.\n3. Click the 'Get Your Login Credentials' tab to see your Username.\n4. Click 'Reset My Password' and follow the email link to create a new password.\n\nOnce you have successfully logged into the popup window and clicked 'Allow', click the Proceed button below to continue."
+      },
+      {
+        "phase": "Phase 2: Verification",
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step to earn 100 points'), button.check-challenge, div.tb-button--verify button",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: Verification",
+        "action": "sleep",
+        "timeout": 10000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_create_data_model_clicks",
+    "title": "Create a Data Model Using Clicks",
+    "description": "Consolidated UI phases so Retry works correctly.",
+    "sequence": [
+      {
+        "phase": "Phase 1: Local Preparation",
+        "action": "execute_terminal",
+        "command": "node create_house_csv.js",
+        "cwd": "."
+      },
+      {
+        "phase": "Phase 1: Local Preparation",
+        "action": "execute_terminal",
+        "command": "node generate_app_metadata.js",
+        "cwd": "."
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/projects/get-started-with-salesforce-development/create-a-data-model-using-clicks"
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "wait_for",
+        "selector": "th-tds-button-link:has-text('Launch') a, a[href*='/launch_org/'], button:has-text('Launch')",
+        "timeout": 60000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "retry_click",
+        "selector": "th-tds-button-link:has-text('Launch') a, a[href*='/launch_org/'], button:has-text('Launch')",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 15000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "switch_tab"
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "retry_click",
+        "selector": "ul.slds-global-actions button[title='Setup'], button.setup-button, div.setupGear a, ul li div[data-aura-class='uiTooltip'] button",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 2000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "retry_click",
+        "selector": "a#related_setup_app_home, li#related_setup_app_home a, a[role='menuitem']:has-text('Setup')",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 15000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "switch_tab"
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "retry_click",
+        "selector": "a[title='Object Manager'], a.navItem[href*='ObjectManager']",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 3000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "click_if_exists",
+        "selector": "button[title='Close'], .slds-modal__close, button:has-text('Got It')"
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 1000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "retry_click",
+        "selector": "button:has-text('Create'), a:has-text('Create'), li[title='Create'], ul.slds-button-group-list li button",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 2000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "retry_click",
+        "selector": "span:has-text('Custom Object from Spreadsheet'), a:has-text('Custom Object from Spreadsheet')",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 15000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "switch_tab"
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "instruction_modal",
+        "title": "Spreadsheet Login Required",
+        "message": "The 'Custom Object from Spreadsheet' wizard has opened. Please log in using your Playground Username and Password.\n\n*** DON'T KNOW YOUR PASSWORD? ***\n1. Go back to your Trailhead Playground tab.\n2. Click the App Launcher (9 dots top left) and select 'Playground Starter'.\n3. Click the 'Get Your Login Credentials' tab to see your Username.\n4. Click 'Reset My Password' and follow the email link to create a password.\n\nOnce you have logged in, click 'Allow', and the 'Upload' screen appears, click Proceed below!"
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "instruction_modal",
+        "title": "Manual File Upload Required",
+        "message": "Salesforce's security system is strictly blocking our automated AI file uploads for this specific wizard! \n\nLet's do a quick manual hand-off:\n1. Please click the 'Upload' button yourself.\n2. Select the `House.csv` file (it is located inside your `browser-agent` folder).\n3. Wait a few seconds for Salesforce to process the file and load the Field Mapping screen.\n\nOnce you see the 'Next' button on the screen, click Proceed below and the AI will take the wheel again!"
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 10000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "retry_click",
+        "selector": "button.slds-button_brand:has-text('Next'), .slds-button_brand, button:has-text('Next')",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 4000
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "retry_click",
+        "selector": "button.slds-button_brand:has-text('Finish'), .slds-button_brand, button:has-text('Finish')",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 2: UI Automation",
+        "action": "sleep",
+        "timeout": 15000
+      },
+      {
+        "phase": "Phase 3: Background Deploy",
+        "action": "execute_terminal",
+        "command": "sf project deploy start -d force-app/main/default",
+        "cwd": "./Dreamhouse"
+      },
+      {
+        "phase": "Phase 3: Background Deploy",
+        "action": "execute_terminal",
+        "command": "sf project retrieve start --metadata CustomApplication:Dreamhouse CustomTab:House__c \"Layout:House__c-House Layout\"",
+        "cwd": "./Dreamhouse"
+      },
+      {
+        "phase": "Phase 4: Verification",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/projects/get-started-with-salesforce-development/create-a-data-model-using-clicks"
+      },
+      {
+        "phase": "Phase 4: Verification",
+        "action": "retry_click",
+        "selector": "button:has-text('Verify step to earn 100 points'), button.check-challenge, div.tb-button--verify button",
+        "retries": 3
+      },
+      {
+        "phase": "Phase 4: Verification",
+        "action": "sleep",
+        "timeout": 10000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_lex_implementation_data_import",
+    "title": "Import Data",
+    "description": "Automatically download, map, and import the CSV using the Terminal, then verify the challenge.",
+    "sequence": [
+      {
+        "phase": "Phase 1: Data Import",
+        "action": "execute_terminal",
+        "command": "node -e \"const fs=require('fs'); fs.mkdirSync('temp', {recursive: true}); fs.writeFileSync('temp/contacts.csv', 'FNAME,LNAME,CELL,EMAIL,SALUTATION,TITLE\\nJohn,Dodge,555-888-8888,jdodge@example.com,Mr.,SVP of Sales\\nSarah,Smith,555-999-8888,ssnith@example.com,Ms.,Senior Sales Rep\\nGeorge,Dapper,555-999-0000,gdapper@example.com,Dr.,Director of Healthcare\\nJack,Dodge,555-888-8888,jdodge2@example.com,Mr.,EVP of Sales\\nJessica,Jones,555-999-8888,jjones@example.com,Mrs.,Senior Sales Rep\\nDragon,Davich,555-999-0000,dragonr@example.com,Dr.,Senior Member of Medical Staff\\nSteve,Curio,555-555-5454,curious@example.com,Mr.,Janitor\\nLaura,Black,555-555-3434,black@example.com,Ms.,Sales Rep\\nWilhelm,Blake,555-555-5543,wblake@example.com,Mr.,CEO\\nWinter,Drake,555-555-5554,dragon2@example.com,Mr.,CFO\\nSal,Sands,555-555-5553,sandssquared@example.com,Mr.,CTO\\nJulia,Wilds,555-555-9988,jwilds@example.com,Ms.,CMO\\nJuniper,Birsch,555-555-5432,woodsy@example.com,Mrs.,Director of Engineering\\nValerie,Duncan,555-555-3433,vduncan@example.com,Ms.,\\x22Senior Member, Technical Staff\\x22\\nPatti,Patel,555-555-4334,ppatel@example.com,Mrs.,Head of Software Engineering\\nJustin,Short,555-445-3343,jshort@example.com,Mr.,Actor\\nJohn,Downes,555-444-0117,bungie@example.com,Mr.,Master Chief\\nXavier,Birch,555-000-0333,xjb@example.com,Mr.,Chair of Genealogy\\nBasil,Wenceslas,555-666-3433,hansa@example.com,Chairman,Chairman\\nAlice,Black,555-555-5555,blackalice@example.com,Ms.,Botanist');\""
+      },
+      {
+        "phase": "Phase 1: Data Import",
+        "action": "execute_terminal",
+        "command": "node -e \"const fs=require('fs'); let data=fs.readFileSync('temp/contacts.csv','utf8'); data=data.replace('FNAME,LNAME,CELL,EMAIL,SALUTATION,TITLE','FirstName,LastName,MobilePhone,Email,Salutation,Title'); fs.writeFileSync('temp/contacts.csv', data);\""
+      },
+      {
+        "phase": "Phase 1: Data Import",
+        "action": "execute_terminal",
+        "command": "sf data import bulk -s Contact -f temp/contacts.csv -w 10 --target-org myDevOrg --line-ending LF --json"
+      },
+      {
+        "phase": "Phase 2: Verify",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_data_management/lex_implementation_data_import"
+      },
+      {
+        "phase": "Phase 2: Verify",
+        "action": "wait_for",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify step to earn 500 points'), button[data-test='assessment-unit-challenge-check'], button:has-text('Check Challenge to Earn 500 Points')",
+        "timeout": 30000
+      },
+      {
+        "phase": "Phase 2: Verify",
+        "action": "click",
+        "selector": "button:has-text('Verify step'), button:has-text('Verify step to earn 500 points'), button[data-test='assessment-unit-challenge-check'], button:has-text('Check Challenge to Earn 500 Points')"
+      },
+      {
+        "phase": "Phase 2: Verify",
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=500 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_data_quality_assess_your_data",
+    "title": "Assess the Quality of Data",
+    "description": "Multi-tab automated installation bypassing the Playground Starter bug.",
+    "sequence": [
+      {
+        "phase": "Phase 1: Navigate",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/data_quality/data_quality_assess_your_data"
+      },
+      {
+        "phase": "Phase 1: Setup Playground",
+        "action": "ask_input",
+        "selector": "body",
+        "message": "Please scroll down and click 'Create a Trailhead Playground'. Wait for the creation to finish completely (this takes a few minutes). DO NOT CLICK LAUNCH YET. When it is fully created and you see the Launch button, type 'done' here."
+      },
+      {
+        "phase": "Phase 1: Launch Tab",
+        "action": "click",
+        "selector": "th-tds-button-link:has-text('Launch') a, a[href*='/launch_org/'], button:has-text('Launch')"
+      },
+      {
+        "phase": "Phase 1: Launch Tab",
+        "action": "sleep",
+        "timeout": 15000
+      },
+      {
+        "phase": "Phase 1: Launch Tab",
+        "action": "switch_tab"
+      },
+      {
+        "phase": "Phase 1: Install a Package",
+        "action": "install_package_direct",
+        "packageId": "04t20000000D24R"
+      },
+      {
+        "phase": "Phase 1: Confirm Installation",
+        "action": "sleep",
+        "timeout": 15000
+      },
+      {
+        "phase": "Phase 1: Confirm Installation",
+        "action": "click",
+        "selector": "button:has-text('Install'), button:has-text('Confirm')"
+      },
+      {
+        "phase": "Phase 1: Verification",
+        "action": "ask_input",
+        "selector": "body",
+        "message": "The package installation has started! Please wait until you see 'Installation Complete!' or 'Install Complete' in the browser. Then type 'done' here to verify the challenge."
+      },
+      {
+        "phase": "Phase 2: Navigate",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/data_quality/data_quality_assess_your_data"
+      },
+      {
+        "phase": "Phase 2: Verification",
+        "action": "click",
+        "selector": "th-tds-button:has-text('Check Challenge'), button:has-text('Check Challenge'), button:has-text('Verify step'), button[data-test='assessment-unit-challenge-check']"
+      },
+      {
+        "phase": "Phase 2: Verification",
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=500 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_data_quality_improve_quality",
+    "title": "Improve Data Quality",
+    "description": "Automated quiz completion for Improve Data Quality.",
+    "sequence": [
+      {
+        "phase": "Phase 1: Navigate",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/data_quality/data_quality_improve_quality"
+      },
+      {
+        "phase": "Phase 2: Answer Quiz",
+        "action": "click",
+        "selector": "div.option-text:has-text('Record ownership criteria'), label.option-label:has-text('Record ownership criteria')"
+      },
+      {
+        "phase": "Phase 2: Answer Quiz",
+        "action": "click",
+        "selector": "div.option-text:has-text('Make sure contact information fields are required in Salesforce.'), label.option-label:has-text('Make sure contact information fields are required in Salesforce.')"
+      },
+      {
+        "phase": "Phase 3: Submit",
+        "action": "click",
+        "selector": "th-tds-button.footer-button, button:has-text('Check the Quiz to Earn 100 Points'), button:has-text('Check Quiz')"
+      },
+      {
+        "phase": "Phase 4: Verify",
+        "action": "wait_for",
+        "selector": "text=Quiz Complete, text=100 Points, text=Challenge Complete",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  },
+  {
+    "id": "trailhead_build_data_model_recruiting_app_create_review",
+    "title": "Create a Custom Object for Reviews",
+    "description": "Automated setup for Review object and UI flow to reset password.",
+    "sequence": [
+      {
+        "phase": "Phase 1: Navigate",
+        "action": "navigate",
+        "url": "https://trailhead.salesforce.com/content/learn/projects/build-a-data-model-for-a-recruiting-app/create-a-custom-object-for-reviews"
+      },
+      {
+        "phase": "Phase 2: Launch Playground",
+        "action": "click",
+        "selector": "th-tds-button-link:has-text('Launch') a, a[href*='/launch_org/'], button:has-text('Launch')"
+      },
+      {
+        "phase": "Phase 2: Launch Playground",
+        "action": "sleep",
+        "timeout": 15000
+      },
+      {
+        "phase": "Phase 2: Launch Playground",
+        "action": "switch_tab"
+      },
+      {
+        "phase": "Phase 3: Open App Launcher",
+        "action": "click",
+        "selector": "div.appLauncher button, div.slds-icon-waffle"
+      },
+      {
+        "phase": "Phase 3: Open App Launcher",
+        "action": "sleep",
+        "timeout": 3000
+      },
+      {
+        "phase": "Phase 3: Search Playground Starter",
+        "action": "type",
+        "selector": "input[placeholder*='Search apps and items'], input.slds-input",
+        "value": "Playground Starter"
+      },
+      {
+        "phase": "Phase 3: Search Playground Starter",
+        "action": "sleep",
+        "timeout": 2000
+      },
+      {
+        "phase": "Phase 3: Open Playground Starter",
+        "action": "click",
+        "selector": "a[data-label='Playground Starter'], a:has-text('Playground Starter')"
+      },
+      {
+        "phase": "Phase 3: Open Playground Starter",
+        "action": "sleep",
+        "timeout": 10000
+      },
+      {
+        "phase": "Phase 4: Get Login Credentials",
+        "action": "click",
+        "selector": "a:has-text('Get Your Login Credentials'), li[title='Get Your Login Credentials'] a"
+      },
+      {
+        "phase": "Phase 4: Get Login Credentials",
+        "action": "sleep",
+        "timeout": 3000
+      },
+      {
+        "phase": "Phase 4: Reset Password",
+        "action": "click",
+        "selector": "button:has-text('Reset My Password'), span:has-text('Reset My Password')"
+      },
+      {
+        "phase": "Phase 5: User Action - Password",
+        "action": "ask_input",
+        "selector": "body",
+        "message": "I have triggered a password reset for your playground! Please check your email, change your password, and type 'done' here when finished."
+      },
+      {
+        "phase": "Phase 5: User Action - Package",
+        "action": "ask_input",
+        "selector": "body",
+        "message": "Now, please click the installation link in the Trailhead challenge instructions, log in with your new credentials, and install the Unmanaged Package. Type 'done' here when installation is complete."
+      },
+      {
+        "phase": "Phase 6: Deploy Custom Object",
+        "action": "execute_terminal",
+        "command": "node Dreamhouse/setup_review_object.js"
+      },
+      {
+        "phase": "Phase 7: Verification",
+        "action": "switch_tab",
+        "index": 0
+      },
+      {
+        "phase": "Phase 7: Verification",
+        "action": "click",
+        "selector": "button:has-text('Verify step'), th-tds-button:has-text('Verify step'), button[data-test='assessment-unit-challenge-check']"
+      },
+      {
+        "phase": "Phase 7: Verification",
+        "action": "wait_for",
+        "selector": "text=Challenge Complete, text=100 Points, text=Verified",
+        "timeout": 30000
+      }
+    ],
+    "badge": {
+      "text": "Standalone",
+      "color": "#9ca3af"
+    }
+  }
+]

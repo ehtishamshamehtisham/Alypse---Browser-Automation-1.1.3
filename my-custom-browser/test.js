@@ -1,0 +1,1 @@
+const { app } = require('electron'); app.whenReady().then(() => { require('fs').writeFileSync(require('path').join(require('os').homedir(), 'Desktop', 'electron-test.txt'), app.getPath('userData')); app.quit(); })

@@ -1,0 +1,125 @@
+{
+  "trailhead_daily_dose_of_crm": {
+    "step": 45
+  },
+  "trailhead_lex_implementation_basics_welcome": {
+    "step": 2
+  },
+  "trailhead_lex_implementation_basics_explore": {
+    "step": 33
+  },
+  "ilovepdf_pdf_to_word": {
+    "step": 1
+  },
+  "trailhead_starting_force_com_discovering": {
+    "step": 0
+  },
+  "trailhead_starting_force_com_understanding_arch": {
+    "step": 5
+  },
+  "trailhead_starting_force_com_tour": {
+    "step": 5
+  },
+  "trailhead_starting_force_com_developer_console": {
+    "step": 5
+  },
+  "trailhead_platform_development_basics_get_started": {
+    "step": 5
+  },
+  "trailhead_platform_development_basics_develop_without_code": {
+    "step": 5
+  },
+  "trailhead_platform_development_basics_code_with_salesforce_languages": {
+    "step": 5
+  },
+  "trailhead_platform_development_basics_extend_the_salesforce_platform": {
+    "step": 5
+  },
+  "trailhead_platform_events_basics_architecture": {
+    "step": 5
+  },
+  "trailhead_platform_events_define_publish": {
+    "step": 42
+  },
+  "trailhead_platform_events_subscribe": {
+    "step": 23
+  },
+  "trailhead_write_business_logic_in_apex": {
+    "step": 4
+  },
+  "trailhead_build_reusable_ui_component_with_lightning_web_components": {
+    "step": 18
+  },
+  "trailhead_apex_basics_dotnet_create_class": {
+    "step": 5
+  },
+  "trailhead_execution_context": {
+    "step": 6
+  },
+  "trailhead_apex_basics_dotnet_async_apex": {
+    "step": 5
+  },
+  "trailhead_debug_and_run_diagnostics": {
+    "step": 7
+  },
+  "trailhead_formula_fields": {
+    "step": 5
+  },
+  "trailhead_rollup_summary_fields": {
+    "step": 5
+  },
+  "trailhead_validation_rules": {
+    "step": 4
+  },
+  "trailhead_data_modeling": {
+    "step": 5
+  },
+  "trailhead_object_relationships": {
+    "step": 5
+  },
+  "trailhead_schema_builder": {
+    "step": 5
+  },
+  "trailhead_standard_custom_fields": {
+    "step": 26
+  },
+  "trailhead_picklists_dependencies": {
+    "step": 5
+  },
+  "trailhead_create_lookup_filters": {
+    "step": 5
+  },
+  "trailhead_create_formula_fields": {
+    "step": 5
+  },
+  "trailhead_create_record_types": {
+    "step": 5
+  },
+  "trailhead_customize_record_pages": {
+    "step": 61
+  },
+  "trailhead_ui_layout_edit": {
+    "step": 0
+  },
+  "trailhead_account_field_history_tracking": {
+    "step": 30
+  },
+  "trailhead_create_validation_rules": {
+    "step": 75
+  },
+  "instagram_sign_up": {
+    "step": 1
+  },
+  "trailhead_flow_basics_meet_flow_builder": {
+    "step": 5
+  },
+  "trailhead_cert_prep_platform_developer_review_fundamentals": {
+    "step": 2
+  },
+  "trailhead_lex_implementation_basics_setup": {
+    "step": 0
+  },
+  "trailhead_cli_basics_learn": {
+    "step": 2
+  }
+}

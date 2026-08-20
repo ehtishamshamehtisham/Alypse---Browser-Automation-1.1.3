@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Wallpaper Gallery</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #1a1a1c;
+            color: #fff;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .add-section {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            background: #242426;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #333;
+        }
+
+        .url-input {
+            flex-grow: 1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #151515;
+            color: #fff;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        
+        .url-input:focus {
+            border-color: #5b79ff;
+        }
+
+        .btn {
+            background-color: #5b79ff;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #4663e6;
+        }
+
+        .btn-remove {
+            background-color: #ff453a;
+            padding: 8px 16px;
+            margin-left: auto;
+        }
+
+        .btn-remove:hover {
+            background-color: #e03a31;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .video-card {
+            background: #242426;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+            border-color: #444;
+        }
+        
+        .video-card.active {
+            border: 2px solid #5b79ff;
+        }
+        
+        .active-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #5b79ff;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            display: none;
+            z-index: 10;
+        }
+        
+        .video-card.active .active-badge {
+            display: block;
+        }
+
+        .video-preview {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #111;
+        }
+
+        .card-actions {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Wallpaper Gallery</h1>
+
+    <div class="add-section">
+        <input type="text" id="url-input" class="url-input" placeholder="Paste Cloudinary Video URL here (.mp4)">
+        <button class="btn" id="btn-add">Add Wallpaper</button>
+    </div>
+
+    <div class="gallery" id="gallery">
+        <!-- Videos will be injected here -->
+    </div>
+
+    <script>
+        const urlInput = document.getElementById('url-input');
+        const btnAdd = document.getElementById('btn-add');
+        const gallery = document.getElementById('gallery');
+
+        // Default beautiful videos if user has none
+        const defaultWallpapers = [
+            "https://res.cloudinary.com/demo/video/upload/v1689793751/docs/space_clouds.mp4",
+            "https://res.cloudinary.com/demo/video/upload/v1642686036/docs/earth.mp4",
+            "https://res.cloudinary.com/demo/video/upload/dog.mp4"
+        ];
+
+        function loadWallpapers() {
+            let saved = JSON.parse(localStorage.getItem('saved-wallpapers'));
+            if (!saved || saved.length === 0) {
+                saved = defaultWallpapers;
+                localStorage.setItem('saved-wallpapers', JSON.stringify(saved));
+            }
+            return saved;
+        }
+
+        function renderGallery() {
+            const wallpapers = loadWallpapers();
+            const activeUrl = localStorage.getItem('active-wallpaper');
+            
+            gallery.innerHTML = '';
+
+            wallpapers.forEach((url, index) => {
+                const isActive = url === activeUrl;
+                
+                const card = document.createElement('div');
+                card.className = `video-card ${isActive ? 'active' : ''}`;
+
+                card.innerHTML = `
+                    <div class="active-badge">APPLIED</div>
+                    <video class="video-preview" src="${url}" autoplay loop muted playsinline></video>
+                    <div class="card-actions">
+                        <button class="btn btn-apply" data-url="${url}">${isActive ? 'Applied' : 'Apply'}</button>
+                        <button class="btn btn-remove" data-index="${index}">Delete</button>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+
+            // Bind Apply Buttons
+            document.querySelectorAll('.btn-apply').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const url = e.target.getAttribute('data-url');
+                    localStorage.setItem('active-wallpaper', url);
+                    renderGallery();
+                });
+            });
+
+            // Bind Delete Buttons
+            document.querySelectorAll('.btn-remove').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    const wallpapers = loadWallpapers();
+                    const urlToRemove = wallpapers[index];
+                    
+                    wallpapers.splice(index, 1);
+                    localStorage.setItem('saved-wallpapers', JSON.stringify(wallpapers));
+                    
+                    if (localStorage.getItem('active-wallpaper') === urlToRemove) {
+                        localStorage.removeItem('active-wallpaper');
+                    }
+                    
+                    renderGallery();
+                });
+            });
+        }
+
+        btnAdd.addEventListener('click', () => {
+            const url = urlInput.value.trim();
+            if (url) {
+                const wallpapers = loadWallpapers();
+                if (!wallpapers.includes(url)) {
+                    wallpapers.unshift(url);
+                    localStorage.setItem('saved-wallpapers', JSON.stringify(wallpapers));
+                    urlInput.value = '';
+                    renderGallery();
+                } else {
+                    alert('This wallpaper is already in your gallery.');
+                }
+            }
+        });
+
+        urlInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                btnAdd.click();
+            }
+        });
+
+        // Initial render
+        renderGallery();
+    </script>
+</body>
+</html>

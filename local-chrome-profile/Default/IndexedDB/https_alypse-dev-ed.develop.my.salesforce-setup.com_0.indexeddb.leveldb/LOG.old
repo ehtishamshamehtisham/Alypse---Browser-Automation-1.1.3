@@ -1,0 +1,6 @@
+2026/08/05-23:28:48.864 4268 Reusing MANIFEST C:\Users\Mohammad Ehtisham\OneDrive\Desktop\browser-agent\local-chrome-profile\Default\IndexedDB\https_alypse-dev-ed.develop.my.salesforce-setup.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/08/05-23:28:48.864 4268 Recovering log #71
+2026/08/05-23:28:48.871 4268 Reusing old log C:\Users\Mohammad Ehtisham\OneDrive\Desktop\browser-agent\local-chrome-profile\Default\IndexedDB\https_alypse-dev-ed.develop.my.salesforce-setup.com_0.indexeddb.leveldb/000071.log 
+2026/08/05-23:29:06.423 42c0 Level-0 table #77: started
+2026/08/05-23:29:06.493 42c0 Level-0 table #77: 1842282 bytes OK
+2026/08/05-23:29:06.495 42c0 Delete type=0 #71

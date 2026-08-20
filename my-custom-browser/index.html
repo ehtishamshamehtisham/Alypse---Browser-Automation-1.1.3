@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Browser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Profile Dropdown Menu (Hidden by default) -->
+    <div class="profile-dropdown hidden" id="profile-dropdown">
+        <div class="profile-header">
+            <div class="profile-avatar" id="dropdown-avatar">EH</div>
+            <div class="profile-info">
+                <div class="profile-name" id="dropdown-name">User</div>
+                <div class="profile-email" id="dropdown-email">user@example.com</div>
+            </div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div id="other-accounts-container"></div>
+        <div class="dropdown-item" id="btn-add-account">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add account
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item" id="btn-dropdown-privacy">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Privacy Policy
+        </div>
+        <div class="dropdown-item" id="btn-dropdown-terms">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Terms & Conditions
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item" id="btn-sign-out">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Sign out
+        </div>
+    </div>
+
+    <!-- Auth Modal Overlay (Hidden by default) -->
+    <div class="auth-overlay hidden" id="auth-modal">
+        <div class="auth-card">
+            <div class="auth-close" id="btn-close-auth">&times;</div>
+            <h2 class="auth-title" id="auth-title">Create Account</h2>
+            <p class="auth-subtitle" id="auth-subtitle">Sign up to sync your browsing data.</p>
+            <form id="auth-form">
+                <div class="form-group" id="auth-name-group">
+                    <label>Full Name</label>
+                    <input type="text" id="auth-name" placeholder="John Doe" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="auth-email" placeholder="john@example.com" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-password" placeholder="••••••••" required>
+                </div>
+                <div class="form-checkbox" id="auth-terms-group">
+                    <input type="checkbox" id="auth-terms">
+                    <label for="auth-terms">I agree to the Terms & Conditions</label>
+                </div>
+                <button type="submit" class="auth-submit" id="auth-submit-btn">Sign Up</button>
+            </form>
+            <div class="auth-footer" id="auth-footer-text">
+                Already have an account? <span class="auth-link" id="btn-toggle-auth">Sign In</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-layout">
+        <!-- Full Height Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-item" id="btn-bookmarks" title="Bookmarks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+            </div>
+            <div class="sidebar-item" id="btn-history" title="History">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+            </div>
+            <div class="sidebar-item" id="btn-downloads" title="Downloads">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </div>
+
+            <div class="spacer"></div>
+            <div class="sidebar-item" id="btn-settings" title="Settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+            <div class="sidebar-item" id="btn-gaming" title="Gaming" onclick="alert('Gaming section available soon!')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2" ry="2"></rect><path d="M6 12h4"></path><path d="M8 10v4"></path><line x1="15" y1="13" x2="15.01" y2="13"></line><line x1="18" y1="11" x2="18.01" y2="11"></line></svg>
+            </div>
+            <div class="sidebar-item" id="btn-wallpaper" title="Wallpapers" onclick="alert('Wallpaper section available soon!')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+        </div>
+
+        <div class="main-column">
+            <!-- Top Row: Tabs -->
+            <div class="tab-bar-container">
+                <div class="tab-container" id="tab-container">
+                    <!-- Tabs go here -->
+                    <button class="new-tab-btn" id="btn-new-tab" title="New Tab">+</button>
+                </div>
+                <!-- Window Controls -->
+                <div class="window-controls">
+                    <div class="window-divider"></div>
+                    <div class="window-btn" id="btn-minimize" title="Minimize">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </div>
+                    <div class="window-btn" id="btn-maximize" title="Maximize">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                    </div>
+                    <div class="window-btn close-btn" id="btn-close" title="Close">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Nav & Search -->
+            <div class="nav-bar">
+                <div class="nav-buttons">
+                    <button id="btn-back" title="Go Back">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </button>
+                    <button id="btn-forward" title="Go Forward">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <button id="btn-refresh" title="Reload">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                    </button>
+                </div>
+                
+                <!-- Full width URL bar -->
+                <div class="omnibox" style="position: relative;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <input type="text" id="url-input" placeholder="Search or type URL" spellcheck="false" autocomplete="off">
+                    <div id="url-autocomplete" class="autocomplete-dropdown hidden"></div>
+                </div>
+
+                <div class="right-icons">
+                    <div id="network-status" class="network-status good" title="Network Latency">
+                        <svg class="wifi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                        <span id="ping-text">-- ms</span>
+                    </div>
+                    <div class="icon-btn" id="btn-security" title="Privacy">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <div class="icon-btn" title="Extensions">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    </div>
+                    <div class="sign-in-btn" id="btn-sign-in" title="Sign In">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span>Sign In</span>
+                    </div>
+                    <div class="icon-btn profile-btn hidden" id="btn-profile" title="Profile">
+                        <span id="profile-initials">EH</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- WebContentsView renders over the rest of the main-column -->
+        </div>
+    </div>
+    
+    <script src="renderer.js"></script>
+</body>
+</html>

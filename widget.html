@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Widget</title>
+    <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+    <div class="widget-container" id="robot-widget">
+        <!-- SVG for Blue Robot -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="48" fill="#5865F2" />
+            
+            <!-- Robot Antenna -->
+            <line x1="50" y1="20" x2="50" y2="30" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="50" cy="18" r="4" fill="white" />
+            
+            <!-- Robot Head -->
+            <path d="M 25 55 Q 25 35 50 35 Q 75 35 75 55 L 75 65 Q 75 75 65 75 L 35 75 Q 25 75 25 65 Z" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+            
+            <!-- Robot Eyes -->
+            <circle cx="40" cy="55" r="5" fill="white" />
+            <circle cx="60" cy="55" r="5" fill="white" />
+            
+            <!-- Robot Ears -->
+            <path d="M 20 50 L 25 50 L 25 60 L 20 60 Z" fill="white" />
+            <path d="M 80 50 L 75 50 L 75 60 L 80 60 Z" fill="white" />
+            
+            <!-- Robot Smile -->
+            <path d="M 40 65 Q 50 70 60 65" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" />
+        </svg>
+    </div>
+    <script src="widget.js"></script>
+</body>
+</html>

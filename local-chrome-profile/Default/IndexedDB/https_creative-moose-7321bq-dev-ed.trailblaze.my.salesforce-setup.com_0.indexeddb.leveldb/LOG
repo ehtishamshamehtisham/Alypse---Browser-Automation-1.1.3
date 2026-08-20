@@ -1,0 +1,6 @@
+2026/08/07-00:35:50.826 50ec Reusing MANIFEST C:\Users\Mohammad Ehtisham\OneDrive\Desktop\browser-agent\local-chrome-profile\Default\IndexedDB\https_creative-moose-7321bq-dev-ed.trailblaze.my.salesforce-setup.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/08/07-00:35:50.827 50ec Recovering log #22
+2026/08/07-00:35:50.841 50ec Reusing old log C:\Users\Mohammad Ehtisham\OneDrive\Desktop\browser-agent\local-chrome-profile\Default\IndexedDB\https_creative-moose-7321bq-dev-ed.trailblaze.my.salesforce-setup.com_0.indexeddb.leveldb/000022.log 
+2026/08/07-00:36:10.577 2db8 Level-0 table #28: started
+2026/08/07-00:36:10.601 2db8 Level-0 table #28: 1966374 bytes OK
+2026/08/07-00:36:10.603 2db8 Delete type=0 #22

@@ -1,0 +1,9 @@
+2026/08/03-21:23:40.928 29d4 Reusing MANIFEST C:\Users\Mohammad Ehtisham\OneDrive\Desktop\browser-agent\local-chrome-profile\Default\IndexedDB\https_empathetic-goat-oa7j18-dev-ed.trailblaze.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/08/03-21:23:40.932 29d4 Recovering log #25
+2026/08/03-21:23:40.941 29d4 Reusing old log C:\Users\Mohammad Ehtisham\OneDrive\Desktop\browser-agent\local-chrome-profile\Default\IndexedDB\https_empathetic-goat-oa7j18-dev-ed.trailblaze.lightning.force.com_0.indexeddb.leveldb/000025.log 
+2026/08/03-21:24:03.396 104a4 Compacting 1@1 + 1@2 files
+2026/08/03-21:24:03.460 104a4 Generated table #28@1: 1048 keys, 2679657 bytes
+2026/08/03-21:24:03.460 104a4 Compacted 1@1 + 1@2 files => 2679657 bytes
+2026/08/03-21:24:03.461 104a4 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/08/03-21:24:03.462 104a4 Delete type=2 #23
+2026/08/03-21:24:03.463 104a4 Delete type=2 #26

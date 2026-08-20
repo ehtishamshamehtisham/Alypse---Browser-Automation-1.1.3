@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Position__c</fullName>
+    <label>Related Position</label>
+    <referenceTo>Position__c</referenceTo>
+    <relationshipLabel>Related Positions</relationshipLabel>
+    <relationshipName>Related_Positions</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>The related position must be in the same department. You cannot relate a position to itself.</errorMessage>
+        <filterItems>
+            <field>Position__c.Department__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.Department__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Position__c.Id</field>
+            <operation>notEqual</operation>
+            <valueField>$Source.Id</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+</CustomField>
