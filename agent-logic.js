@@ -1291,7 +1291,8 @@ async function runGoogleLogin(socket, contextData) {
         socket.emit('agent-message', "I am launching your custom browser directly. Please log into Google, then close the browser window when you are done.");
 
         // 2. Launch the custom browser natively without Playwright
-        const electronExecutable = path.join(__dirname, 'node_modules', '.bin', 'electron.cmd');
+        const isWindows = process.platform === 'win32';
+        const electronExecutable = path.join(__dirname, 'node_modules', '.bin', isWindows ? 'electron.cmd' : 'electron');
         const appPath = path.resolve(process.cwd(), '../my-custom-browser');
         const profilePath = path.join(appPath, 'persistent-profile');
 

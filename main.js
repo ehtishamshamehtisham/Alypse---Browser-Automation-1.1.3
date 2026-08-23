@@ -578,11 +578,11 @@ ipcMain.on('widget-drag-end', () => {
 
 app.whenReady().then(() => {
     // START BACKEND SERVER
-    const backendPath = path.join(__dirname, 'backend', 'server.js');
+    const backendPath = path.join(__dirname, 'server.js');
     console.log("Starting integrated backend at:", backendPath);
     require('fs').writeFileSync(require('path').join(require('electron').app.getPath('desktop'), 'backend-path.txt'), 'Path: ' + backendPath + ' Exists: ' + fs.existsSync(backendPath)); if (fs.existsSync(backendPath)) {
         try {
-            require('./backend/server.js');
+            require('./server.js');
             console.log("Backend server successfully started in main process.");
         } catch (err) {
             console.error("Failed to start backend server:", err);

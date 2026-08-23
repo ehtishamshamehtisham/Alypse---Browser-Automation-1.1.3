@@ -86,6 +86,17 @@
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+        @keyframes micPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        #header-mic-btn.recording {
+            border-color: #ef4444 !important;
+            color: #ef4444 !important;
+            animation: micPulse 1.2s infinite;
+        }
+
         :root {
             --bg: #1a1a1c; /* Custom browser background */
             --surface: #202022; /* Custom browser widget/sidebar */
@@ -1479,6 +1490,15 @@ Try running: node -v, npm -v, or npm install -g cowsay
                     <svg id="net-icon" stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" height="13" width="13" style="color:var(--success);"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="20" r="1" fill="currentColor"></circle></svg>
                     <span id="net-speed-label" style="font-size:11px; font-weight:600; color:var(--text); font-family:'Courier New', monospace; min-width:52px;">Checking...</span>
                 </div>
+                <!-- Header Mic Button -->
+                <button id="header-mic-btn" title="AI Voice Assistant" style="background:var(--surface2); border:1px solid var(--border); border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; color:var(--text-muted); padding:0; outline: none;" onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text-muted)'">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" height="14" width="14">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
                 <!-- Refresh Button -->
                 <button id="refresh-btn" title="Refresh" onclick="triggerPageRefresh()" style="background:var(--surface2); border:1px solid var(--border); border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; color:var(--text-muted); padding:0;" onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text-muted)'">
                     <svg id="refresh-icon" stroke="currentColor" fill="none" stroke-width="2.5" viewBox="0 0 24 24" height="14" width="14"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
@@ -1590,6 +1610,15 @@ Try running: node -v, npm -v, or npm install -g cowsay
         const statusBar = document.getElementById('status-bar');
         const userInput = document.getElementById('user-input');
         const sendBtn = document.getElementById('send-btn');
+
+        // Redirect to Jarvis page on mic click
+        const headerMicBtn = document.getElementById('header-mic-btn');
+        if (headerMicBtn) {
+            headerMicBtn.addEventListener('click', () => {
+                window.location.href = '/jarvis.html';
+            });
+        }
+
         let selectedModel = 'alypse-1';
 
         function selectModel(model) {
